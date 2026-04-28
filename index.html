@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graduate Research Type Indicator | 研究生科研版人格测试</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#4A90D9;
+  --light-blue:#E8F4FD;
+  --cream:#FFF9F0;
+  --orange:#FF8C42;
+  --dark:#2C3E50;
+  --text:#333;
+  --card-bg:#fff;
+  --shadow:0 4px 20px rgba(74,144,217,0.15);
+}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gradient(135deg,#f0f7ff 0%,#fff9f0 50%,#e8f4fd 100%);min-height:100vh;color:var(--text);overflow-x:hidden}
+.page{display:none;min-height:100vh;padding:20px;max-width:800px;margin:0 auto}
+.page.active{display:block;animation:fadeIn 0.5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,140,66,0.4)}50%{box-shadow:0 0 0 15px rgba(255,140,66,0)}}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-80px) scale(1.5)}}
+
+.home-banner{text-align:center;padding:40px 20px}
+.banner-icon{font-size:80px;margin-bottom:10px;display:inline-block;animation:bounce 2s infinite}
+h1.main-title{font-size:clamp(1.5rem,5vw,2.5rem);color:var(--primary);margin-bottom:8px;font-weight:800;letter-spacing:1px}
+.subtitle{color:#666;font-size:clamp(0.85rem,2.5vw,1rem);line-height:1.6;margin-bottom:20px}
+.tag-line{background:var(--orange);color:#fff;padding:6px 18px;border-radius:20px;font-size:0.85rem;display:inline-block;margin-bottom:25px;font-weight:bold}
+.desc-card{background:var(--card-bg);border-radius:20px;padding:25px;margin:20px 0;box-shadow:var(--shadow)}
+.desc-card h3{color:var(--primary);margin-bottom:12px;font-size:1.1rem}
+.desc-card p{color:#555;line-height:1.8;font-size:0.95rem}
+.warning{background:#fff3e0;border-left:4px solid var(--orange);padding:12px 16px;border-radius:8px;margin-top:15px;font-size:0.88rem;color:#e65100}
+.start-btn{display:block;width:auto;max-width:220px;margin:30px auto;padding:14px 32px;background:linear-gradient(135deg,var(--primary),#6BA3E0);color:#fff;border:none;border-radius:50px;font-size:1.1rem;font-weight:bold;cursor:pointer;transition:all 0.3s;box-shadow:0 6px 25px rgba(74,144,217,0.35);animation:pulse 2s infinite}
+.start-btn:hover{transform:translateY(-3px);box-shadow:0 10px 35px rgba(74,144,217,0.45)}
+
+.progress-container{margin:20px 0 30px}
+.progress-label{display:flex;justify-content:space-between;font-size:0.88rem;color:#888;margin-bottom:8px}
+.progress-bar-bg{width:100%;height:14px;background:#e0e7ef;border-radius:10px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--orange),#FFB366);border-radius:10px;transition:width 0.4s ease;position:relative}
+.progress-bar-fill::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shimmer 1.5s infinite}
+
+.question-card{background:var(--card-bg);border-radius:24px;padding:30px 25px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.question-num{display:inline-block;background:var(--primary);color:#fff;padding:4px 14px;border-radius:12px;font-size:0.82rem;font-weight:bold;margin-bottom:15px}
+.question-text{font-size:1.1rem;line-height:1.7;color:var(--dark);margin-bottom:25px;font-weight:600}
+.options-container{display:flex;flex-direction:column;gap:12px}
+.option-btn{padding:16px 22px;border:2.5px solid #e0eaf3;border-radius:16px;background:#fafcfe;text-align:left;cursor:pointer;transition:all 0.25s;font-size:1rem;color:#444;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden}
+.option-btn::before{content:'';position:absolute;left:0;top:0;width:4px;height:100%;background:var(--primary);transform:scaleY(0);transition:transform 0.25s;border-radius:0 4px 4px 0}
+.option-btn:hover{border-color:var(--primary);background:#f0f7ff;transform:translateX(5px)}
+.option-btn.selected{border-color:var(--primary);background:var(--light-blue);transform:scale(1.02)}
+.option-btn.selected::before{transform:scaleY(1)}
+.option-letter{width:32px;height:32px;border-radius:50%;background:var(--light-blue);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.95rem;flex-shrink:0;transition:all 0.25s}
+.option-btn.selected .option-letter{background:var(--primary);color:#fff}
+.nav-buttons{display:flex;gap:12px;margin-top:25px}
+.nav-btn{flex:1;padding:14px;border-radius:14px;border:none;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.25s}
+.nav-btn.prev{background:#f0f0f0;color:#666}
+.nav-btn.prev:hover{background:#e0e0e0}
+.nav-btn.next{background:var(--primary);color:#fff;box-shadow:0 4px 15px rgba(74,144,217,0.3)}
+.nav-btn.next:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(74,144,217,0.4)}
+.nav-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none!important}
+
+.result-header{text-align:center;padding:30px 20px 20px}
+.result-title{font-size:clamp(1.4rem,4vw,2rem);color:var(--primary);font-weight:800;margin-bottom:5px}
+.result-subtitle{color:#888;font-size:0.95rem}
+.personality-card{background:var(--card-bg);border-radius:28px;padding:25px;margin:20px 0;box-shadow:var(--shadow);position:relative;overflow:hidden;animation:slideUp 0.6s ease;display:flex;gap:25px;flex-wrap:wrap}
+.personality-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(74,144,217,0.05) 0%,transparent 70%)}
+.card-rarity{display:inline-block;padding:4px 16px;border-radius:12px;font-size:0.78rem;font-weight:bold;margin-bottom:12px}
+.rarity-legend{background:linear-gradient(135deg,#FFD700,#FFA500);color:#fff}
+.rarity-epic{background:linear-gradient(135deg,#9B59B6,#8E44AD);color:#fff}
+.rarity-rare{background:linear-gradient(135deg,#3498DB,#2980B9);color:#fff}
+.rarity-common{background:linear-gradient(135deg,#95A5A6,#7F8C8D);color:#fff}
+.p-name-cn{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:900;color:var(--dark);margin-bottom:4px}
+.p-name-en{font-size:1.1rem;color:var(--primary);font-weight:700;letter-spacing:3px;margin-bottom:15px}
+.p-avatar{font-size:90px;margin:15px 0;display:inline-block}
+.p-left-panel{flex:1;min-width:250px;max-width:300px;background:linear-gradient(135deg,#f8f9fa 0%,#e8f4fd 100%);border-radius:20px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.p-result-image{width:100%;max-width:250px;display:flex;align-items:center;justify-content:center}
+.p-result-image img{width:100%;height:auto;object-fit:contain;border-radius:16px}
+.p-right-panel{flex:2;display:flex;flex-direction:column;justify-content:center}
+.p-trait{background:var(--light-blue);color:var(--dark);padding:10px 20px;border-radius:12px;display:inline-block;font-size:0.95rem;margin-top:10px;font-weight:500}
+
+.section-title{font-size:1.15rem;color:var(--primary);font-weight:700;margin:25px 0 15px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:'📊';font-size:1.2rem}
+.energy-section{background:var(--card-bg);border-radius:20px;padding:25px;margin:15px 0;box-shadow:var(--shadow)}
+.energy-row{display:flex;align-items:center;gap:15px;margin-bottom:12px}
+.energy-label{min-width:100px;font-size:0.92rem;color:#555;font-weight:500}
+.energy-bar-wrap{flex:1;height:22px;background:#f0f4f8;border-radius:11px;overflow:hidden;position:relative}
+.energy-bar-inner{height:100%;border-radius:11px;transition:width 1s ease;position:relative;display:flex;align-items:center;justify-content:flex-end;padding-right:10px}
+.energy-bar-inner.neilian{background:linear-gradient(90deg,#FF6B6B,#FF8E53)}
+.energy-bar-inner.molan{background:linear-gradient(90deg,#4ECDC4,#44BD9E)}
+.energy-text{color:#fff;font-size:0.78rem;font-weight:bold;z-index:1}
+.tags-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.tag-item{padding:6px 14px;border-radius:20px;font-size:0.82rem;font-weight:500;transition:transform 0.2s}
+.tag-item:hover{transform:scale(1.08)}
+.tag-neilian{background:#FFE0E0;color:#D32F2F}
+.tag-foxi{background:#E8F5E9;color:#388E3C}
+.tag-molan{background:#FFF3E0;color:#F57C00}
+.tag-buff{background:linear-gradient(135deg,#FFD700,#FFA500);color:#fff;font-weight:bold;animation:pulse 2s infinite}
+
+.comment-box{background:linear-gradient(135deg,#FFF8E1,#FFECB3);border-radius:18px;padding:22px;margin:20px 0;border:2px dashed var(--orange)}
+.comment-box p{font-size:0.98rem;line-height:1.8;color:#5D4037}
+.buff-badge{display:inline-block;background:linear-gradient(135deg,#FF6B6B,#EE5A24);color:#fff;padding:6px 16px;border-radius:12px;font-size:0.88rem;font-weight:bold;margin:8px 4px;animation:shake 0.5s ease}
+
+.action-buttons{display:flex;gap:12px;margin:30px 0}
+.action-btn{flex:1;padding:16px;border:none;border-radius:16px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.25s}
+.action-btn.share{background:linear-gradient(135deg,var(--orange),#FFB366);color:#fff}
+.action-btn.restart{background:var(--light-blue);color:var(--primary);border:2px solid var(--primary)}
+.action-btn:hover{transform:translateY(-2px)}
+
+.footer-note{text-align:center;padding:20px;color:#aaa;font-size:0.82rem;line-height:1.6}
+.footer-note .emoji{font-size:1.2rem}
+
+.dimension-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.dim-item{background:#f8fbff;border-radius:12px;padding:12px;text-align:center;border:1.5px solid #e0ecf7}
+.dim-name{font-size:0.8rem;color:#777;margin-bottom:5px}
+.dim-value{font-size:1.1rem;font-weight:700;color:var(--primary)}
+.dim-bar{height:6px;background:#e8eef5;border-radius:3px;margin-top:6px;overflow:hidden}
+.dim-bar-fill{height:100%;border-radius:3px;background:var(--primary);transition:width 0.8s ease}
+
+.floating-emoji{position:fixed;pointer-events:none;font-size:28px;z-index:9999;animation:floatUp 1s ease forwards}
+
+.personality-grid{
+  margin:30px 0;
+}
+.grid-container{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+.personality-item{
+  background:transparent;
+  border-radius:12px;
+  padding:0;
+  text-align:center;
+  transition:all 0.3s ease;
+}
+.personality-item:hover{
+  transform:translateY(-5px);
+}
+.p-image{
+  width:100%;
+  aspect-ratio:1;
+  border-radius:12px;
+  overflow:hidden;
+  background:#f8f9fa;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.p-image img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.p-name{
+  display:none;
+}
+.p-name-en{
+  display:none;
+}
+
+@media(max-width:768px){
+  .grid-container{
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+  }
+}
+
+@media(max-width:480px){
+  .page{padding:15px 12px}
+  .question-card{padding:22px 18px}
+  .personality-card{padding:25px 18px}
+  .option-btn{padding:13px 16px;font-size:0.95rem}
+  .nav-btn{padding:12px;font-size:0.92rem}
+  .action-buttons{flex-direction:column}
+  .grid-container{
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+  }
+  .p-image{
+    width:100%;
+    aspect-ratio:1;
+  }
+  .personality-item{
+    padding:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="home" class="page active">
+  <div class="home-banner">
+    <div class="banner-icon">🧪🎓</div>
+    <h1 class="main-title">Graduate Research Type Indicator</h1>
+    <p class="subtitle">研究生科研版人格测试</p>
+    <span class="tag-line">精准吐槽科研日常 · 缓解毕业焦虑 · 科研发疯但不摆烂</span>
+  </div>
+  
+  <div class="desc-card">
+    <h3>📋 测试说明</h3>
+    <p>本测试包含<strong>31 道科研专属题目</strong>，涵盖导师相处、文献阅读、实验操作、论文写作、会议汇报等研究生日常场景。每道题请选择最符合你真实想法的选项（没有对错之分，选那个让你会心一笑的就行😏）。</p>
+    <div class="warning">⚠️ 纯娱乐玩梗测试，无任何学术依据！测完图一乐，切勿当真！祝各位科研人顺利毕业、不脱发、不延毕！</div>
+  </div>
+  
+  <button class="start-btn" onclick="startQuiz()">🚀 开始答题</button>
+  
+  <div class="personality-grid">
+    <h3 style="text-align:center; color:var(--primary); margin:30px 0 20px; font-size:1.2rem;">🧪 科研人格图鉴</h3>
+    <div class="grid-container">
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/COPY.png" alt="文献搬运工" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">📋</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/TOIL.png" alt="实验打工仔" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">🧪</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/CREW.png" alt="导师跟屁虫" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">🐕</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/LATE.png" alt="延期预备役" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">🐢</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/CHILL.png" alt="摸鱼王者" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">🐟</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/KING.png" alt="卷王本王" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">🔥</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/TAILOR.png" alt="论文裁缝" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">✂️</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/FUDGE.png" alt="数据凑数侠" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">📊</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/BLIND.png" alt="文献看不懂选手" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">😵</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/IDLE.png" alt="会议划水怪" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">💤</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/BURN.png" alt="毕业焦虑症患者" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">😰</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/GEAR.png" alt="科研工具人" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">🔧</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/QUIT.png" alt="摆烂达人" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">😴</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/MILD.png" alt="学术混子" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">🌿</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/VOID.png" alt="创新废柴" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">💡</div>
+        </div>
+      </div>
+      <div class="personality-item">
+        <div class="p-image">
+          <img src="image/RUSH.png" alt="熬夜冠军" onload="this.style.display='block'" onerror="this.style.display='none'; this.parentNode.querySelector('.p-emoji').style.display='flex'">
+          <div class="p-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%; font-size:36px;">🌙</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer-note">
+    <span class="emoji">🧬📚☕💻🌙</span><br>
+    SBTI © 2026
+  </div>
+</div>
+
+<div id="quiz" class="page">
+  <div class="progress-container">
+    <div class="progress-label">
+      <span>答题进度</span>
+      <span id="progressText">1 / 31</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar" style="width:3.23%"></div>
+    </div>
+  </div>
+  
+  <div class="question-card">
+    <span class="question-num" id="qNum">Q1 / 31</span>
+    <p class="question-text" id="qText">加载中...</p>
+    <div class="options-container" id="optionsContainer"></div>
+    
+    <div class="nav-buttons">
+      <button class="nav-btn prev" id="prevBtn" onclick="prevQuestion()" disabled>⬅ 上一题</button>
+      <button class="nav-btn next" id="nextBtn" onclick="nextQuestion()">下一题 ➡</button>
+    </div>
+  </div>
+</div>
+
+<div id="result" class="page">
+  <div class="result-header">
+    <div style="font-size:60px;margin-bottom:10px">🏆✨</div>
+    <h1 class="result-title">科研修炼报告</h1>
+    <p class="result-subtitle">你的研究生科研人格鉴定结果出炉啦～</p>
+  </div>
+  
+  <div id="personalityCard" class="personality-card"></div>
+  
+  <div class="energy-section">
+    <div class="section-title">十维科研雷达</div>
+    <div class="dimension-grid" id="dimGrid"></div>
+  </div>
+  
+  <div class="energy-section">
+    <div class="section-title">标签墙</div>
+    <div class="tags-wall" id="tagsWall"></div>
+  </div>
+  
+  <div class="action-buttons">
+    <button class="action-btn restart" onclick="restartQuiz()">🔄 重新测试</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {q:"导师在群里发了一条消息'来我办公室一趟'，你的第一反应是？",a:["心跳加速手心出汗，开始回忆最近有没有犯错","淡定回复'好的老师'，内心毫无波澜甚至想笑","先看看群里其他人怎么回，再决定自己的态度","直接装没看见，等他再催一次"]},
+  {q:"你通常几点到实验室？",a:["早上 7 点前，抢占最佳实验位置","8-9 点之间，正常上班时间","10 点左右，踩点到","下午才去，上午属于睡眠时间"]},
+  {q:"读一篇英文文献时，你会？",a:["逐字精读，每个生词都查清楚意思","快速扫读摘要和结论，了解大概就行","只看图表和结果部分，文字跳过","用翻译软件全文翻译，然后复制粘贴关键句"]},
+  {q:"实验失败了第 N 次，你的反应是？",a:["冷静分析原因，调整方案继续干","叹口气，喝杯咖啡再来一次","发个朋友圈吐槽一下，然后摸鱼半小时","直接放弃，换个课题吧"]},
+  {q:"组会上导师问'你这个数据怎么看'，你会？",a:["自信满满地解释我的分析和见解","支支吾吾地说'还在进一步分析中'","低头看手机假装没听到","反问导师'老师您觉得呢'"]},
+  {q:"写论文时你最痛苦的是哪个环节？",a:["选题和确定研究框架","文献综述部分，要看的太多了","数据分析部分，跑代码跑到崩溃","格式排版和参考文献，简直折磨"]},
+  {q:"你的桌面状态通常是？",a:["整洁有序，每样东西都有固定位置","稍微有点乱但自己能找到东西","乱得像被炸过一样但神奇地能工作","根本看不到桌面，全堆满了书和纸"]},
+  {q:"面对 deadline 你会？",a:["提前两周完成，留时间修改","提前三天疯狂赶工","前一天晚上通宵搞定","当天早上才开始写，赌一把心态"]},
+  {q:"实验室里有人大声外放音乐/视频，你会？",a:["礼貌提醒对方戴耳机","默默戴上自己的降噪耳机","跟着一起哼，反正也听不清自己在做实验","加入讨论，一起看"]},
+  {q:"导师说'这个方向很有前景'时你想的是？",a:["真的吗那我赶紧深入调研一下","又是画大饼但我还是得配合演","内心 OS：上次你也这么说然后换了三个方向","微笑点头心里已经规划好毕业跑路了"]},
+  {q:"你平均每天花多少时间在科研上？",a:["8 小时以上，我是科研机器","5-6 小时，劳逸结合嘛","3-4 小时，够用就行","1 小时以内，主打一个陪伴"]},
+  {q:"看到同门发了顶刊论文，你的第一反应是？",a:["太厉害了我要向他学习","羡慕嫉妒但没有恨","切肯定是运气好或者老板挂名","与我无关，我只想毕业"]},
+  {q:"开组会前你通常会？",a:["认真准备 PPT，反复练习演讲内容","简单整理一下数据，临场发挥","前一天晚上才开始准备 PPT","完全忘了有组会，现场编"]},
+  {q:"你的熬夜频率是？",a:["几乎每天都熬，凌晨 2 点是常态","偶尔熬夜赶 deadline","规律作息，11 点前睡觉","我是早睡早起型，熬夜不可能的"]},
+  {q:"对于'学术交流'你的态度是？",a:["积极参与，认识大佬拓展人脉","有选择性地参加感兴趣的","能不去就不去，浪费时间","去了也是玩手机划水"]},
+  {q:"你在实验室的角色更接近？",a:["技术担当，什么都会修会调试","气氛组担当，活跃团队氛围","工具人担当，让干嘛就干嘛","隐形人担当，存在感极低"]},
+  {q:"导师改你的论文返回了满篇红色批注，你会？",a:["逐条仔细阅读并认真修改","快速扫一遍重点改掉","看一眼就关掉，缓几天再说","假装没收到，等导师再催"]},
+  {q:"你觉得自己最大的科研优势是？",a:["学习能力强，新东西上手快","耐心好坐得住冷板凳","脑洞大总能想到新点子","心态好从不焦虑（其实是麻木了）"]},
+  {q:"如果让你用一个词形容自己的科研生活，你会选？",a:["充实","忙碌","煎熬","混日子"]},
+  {q:"师兄师姐毕业离开时你会？",a:["依依不舍，认真请教经验","正常告别，保持联系","有点开心终于可以独占工位了","毫无感觉，下一个是谁来接盘"]},
+  {q:"以下哪种情况最符合你现在的研究生状态？",a:["每天精神饱满冲向实验室","按部就班完成导师交代的任务","间歇性踌躇满志持续性混吃等死","已经躺平了毕业就行爱咋咋地"]},
+  {q:"你使用 AI 工具（如 ChatGPT）的频率是？",a:["几乎不用，坚持原创为主","偶尔用来润色语言或查资料","经常用来辅助写代码和分析思路","离了 AI 我不会写任何东西"]},
+  {q:"面对导师临时加的任务你会？",a:["欣然接受，多做多学","表面答应内心吐槽","找理由推脱或者拖延","直接拒绝，我有自己的计划"]},
+  {q:"你的咖啡/茶摄入量大概是？",a:["每天 1 杯提神即可","每天 2-3 杯续命","每天 4 杯以上，血液里都是咖啡因","我不喝这些，靠意志力撑着"]},
+  {q:"如果你可以换一个导师（假设可以），你会？",a:["不会换，现在的导师挺好的","犹豫一下但还是算了","果断换，这个坑待够了","换不换都一样，科研都是这样"]},
+  {q:"你对未来的规划是？",a:["继续深造读博走学术道路","毕业后进企业做研发","考公考编求稳定","还没想清楚，走一步看一步"]},
+  {q:"在实验室遇到仪器故障你会？",a:["自己动手排查修理","报修后等待专业人员","先用别人的仪器凑合","正好休息一天不做了"]},
+  {q:"你的论文写作风格是？",a:["逻辑严密论证充分，追求完美","中规中矩不出错就行","能凑够字数交差就好","大量引用拼凑，缝缝补补又三年"]},
+  {q:"当别人问你'什么时候毕业'你会？",a:["自信回答具体时间","含糊其辞看情况再说","苦笑一声说'希望能按时'","反问'你觉得呢'"]},
+  {q:"如果在科研上遇到重大挫折（如数据丢失、被拒稿），你会？",a:["总结教训重新出发","消沉几天再振作","怀疑人生考虑退学","无所谓大不了换条路"]},
+  {q:"最后用一句话描述你的研究生生活：",a:["痛并快乐着，成长很多","平平淡淡才是真","每天都在渡劫不知道哪天飞升","别问了让我毕业吧求求了"]}
+];
+
+const dimNames = ["导师驯服度","文献渡劫度","实验水逆值","摸鱼隐身术","卷王潜力值","毕业焦虑值","工具人适配度","论文缝合术","会议划水术","熬夜续航力"];
+
+const personalities = [
+  {name:"学术新星",en:"STAR",rarity:"legendary",trait:"才华横溢·天赋异禀·老天爷赏饭吃",avatar:"🌟",comment:"⭐ 你就是那颗最亮的星！科研界的天选之子，走到哪里都是焦点。建议继续保持，但也别忘了带带同门们~"},
+  {name:"文献看不懂选手",en:"BLIND",rarity:"epic",trait:"文献晦涩·一脸懵逼·知识盲区探索者",avatar:"�",comment:"� 文献粉碎机！虽然看不太懂但还是坚持在看，精神可嘉。建议从综述开始，循序渐进，你能突破知识壁垒的！"},
+  {name:"导师跟屁虫",en:"CREW",rarity:"epic",trait:"亦步亦趋·导师迷弟·师门小棉袄",avatar:"�",comment:"� 忠诚追随者！你的执行力和忠诚度满分，是导师最信任的人。但也要培养独立思考能力，早日独当一面~"},
+  {name:"天生导师",en:"KING",rarity:"epic",trait:"领导力 MAX·统筹全局·天生管理者",avatar:"🎯",comment:"🎯 天生的领导者！你身上有着与生俱来的管理才能，也许真的可以考虑走学术管理路线~"},
+  {name:"创新废柴",en:"VOID",rarity:"epic",trait:"想法枯竭·灵感欠费·创新能力负分",avatar:"�",comment:"� 点子回收站！虽然创新能力有待提高，但你的执行力很强。多看看交叉学科，说不定能碰撞出火花~"},
+  {name:"论文裁缝",en:"TAILOR",rarity:"rare",trait:"缝合技术·东拼西凑·论文组装大师",avatar:"✂️",comment:"✂️ 论文艺术家！你的写作能力和资料整合能力一流，虽然方法独特但效果不错。继续精进，自成一派~"},
+  {name:"数据凑数侠",en:"FUDGE",rarity:"rare",trait:"数据美化·结果修饰·显著性魔法师",avatar:"�",comment:"� 数据魔术师！你的数据分析能力让人叹为观止。但科学研究讲究真实，适当美化即可，切勿过度~"},
+  {name:"实验打工仔",en:"TOIL",rarity:"rare",trait:"任劳任怨·实验机器·科研苦力担当",avatar:"�",comment:"� 实验劳模！你的勤奋和耐心是课题组的宝贵财富。实验总会有回报的，坚持下去！"},
+  {name:"文献搬运工",en:"COPY",rarity:"common",trait:"Ctrl+C Ctrl+V·缝合怪·借鉴达人",avatar:"📋",comment:"📋 缝合大师！你的文献检索能力堪称一流，总能找到恰到好处的参考文献。从各种文献中汲取灵感，巧妙地整合到自己的工作中，效率高得惊人。建议逐步提升原创能力，未来可期！"},
+  {name:"摸鱼王者",en:"CHILL",rarity:"common",trait:"隐身术 MAX·带薪摸鱼·存在感极低",avatar:"🐟",comment:"🐟 摸鱼冠军！你的隐身术已臻化境。但提醒一句——毕业还是要的，该干活的时候还是得动起来~"},
+  {name:"卷王本王",en:"GRIND",rarity:"common",trait:"007 在线·内卷先锋·永动机",avatar:"🔥",comment:"🔥 卷王之王！你的勤奋令人敬畏但也让人心疼。每天最早到实验室，最晚离开，周末也不休息，堪称科研界的永动机。注意劳逸结合，身体是革命的本钱啊，别把自己累垮了！"},
+  {name:"毕业焦虑症患者",en:"BURN",rarity:"common",trait:"天天失眠·脱发预警·毕业恐慌",avatar:"😰",comment:"😰 深呼吸！焦虑解决不了问题但会让问题更糟。相信自己和导师，一步一步来，你能行的！"},
+  {name:"延期预备役",en:"LATE",rarity:"common",trait:"进度缓慢·无限循环·毕业遥遥无期",avatar:"🐢",comment:"🐢 慢慢来比较快？虽然进度堪忧但至少心态还行。建议制定明确的时间表，给自己一点压力~"},
+  {name:"会议划水怪",en:"IDLE",rarity:"common",trait:"组会透明人·PPT 模板大师·提问绝缘体",avatar:"💤",comment:"💤 划水艺术家！虽然你很低调但大家其实都知道你在摸鱼。偶尔参与一下讨论吧，说不定有意外收获~"},
+  {name:"科研工具人",en:"GEAR",rarity:"common",trait:"随叫随到·任劳任怨·杂活全包",avatar:"🔧",comment:"🔧 最强工具人！你的靠谱程度满分。但记得也要为自己的科研争取时间，不要只做杂活呀~"},
+  {name:"摆烂达人",en:"QUIT",rarity:"common",trait:"佛系躺平·无欲无求·毕业随缘",avatar:"😴",comment:"😴 躺平大师！你的心态真的很好，但毕业还是要的。稍微努力一下，你其实很有潜力的！"},
+  {name:"学术混子",en:"MILD",rarity:"common",trait:"成绩平平·不温不火·科研佛系玩家",avatar:"🌿",comment:"🌿 佛系玩家！你的心态平和，与世无争。但学术圈不进则退，稍微加把劲，你可以做得更好！"},
+  {name:"熬夜冠军",en:"RUSH",rarity:"common",trait:"夜猫子·凌晨战士·白天不存在",avatar:"🦉",comment:"🦉 夜行动物！虽然深夜效率高但长期熬夜伤身啊。试着调整作息，白天的阳光也很美好的~"}
+];
+
+const neilianTags = ["早起鸟","文献精读者","实验狂魔","组会积极分子","学术交流达人","目标明确党","自我驱动型","抗挫折能力强","规划清晰派","执行力爆表"];
+const foxiTags = ["佛系科研","顺其自然","不争不抢","心态平和","知足常乐","随遇而安","慢慢来比较快","活在当下"];
+const molanTags = ["摸鱼高手","带薪划水","存在感低","拖延症患者","deadline 选手","混日子专家","躺平青年","能拖就拖"];
+
+let currentQ = 0;
+let answers = new Array(31).fill(null);
+
+function startQuiz(){
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('quiz').classList.add('active');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = questions[currentQ];
+  document.getElementById('qNum').textContent = `Q${currentQ+1} / 31`;
+  document.getElementById('qText').textContent = q.q;
+  const pct = ((currentQ+1)/31*100).toFixed(2);
+  document.getElementById('progressBar').style.width = pct+'%';
+  document.getElementById('progressText').textContent = `${currentQ+1} / 31`;
+  
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  const labels = ['A','B','C','D'];
+  q.a.forEach((opt,i) => {
+    const btn = document.createElement('div');
+    btn.className = 'option-btn'+(answers[currentQ]===i?' selected':'');
+    btn.innerHTML = `<span class="option-letter">${labels[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectOption(i);
+    container.appendChild(btn);
+  });
+  
+  document.getElementById('prevBtn').disabled = currentQ === 0;
+  const nxt = document.getElementById('nextBtn');
+  if(currentQ === 30){
+    nxt.textContent = '查看结果 🎉';
+  } else {
+    nxt.textContent = '下一题 ➡';
+  }
+}
+
+function selectOption(idx){
+  answers[currentQ] = idx;
+  renderQuestion();
+  spawnEmoji(['🤓','','💡','🔥','⭐'][idx]);
+}
+
+function spawnEmoji(emoji){
+  const el = document.createElement('div');
+  el.className = 'floating-emoji';
+  el.textContent = emoji;
+  el.style.left = (Math.random()*60+20)+'%';
+  el.style.top = (Math.random()*30+40)+'%';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1000);
+}
+
+function prevQuestion(){
+  if(currentQ > 0){ currentQ--; renderQuestion(); }
+}
+
+function nextQuestion(){
+  if(answers[currentQ] === null){
+    alert('请先选择一个选项哦~ 😊');
+    return;
+  }
+  if(currentQ < 30){
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function calcScores(){
+  let dims = [0,0,0,0,0,0,0,0,0,0];
+  answers.forEach((ans,qIdx) => {
+    if(ans === null) return;
+    const score = ans + 1;
+    const dIdx = qIdx % 10;
+    dims[dIdx] += score;
+  });
+  return dims;
+}
+
+function getBuff(dims){
+  const buffs = [];
+  if(dims[9] >= 9) buffs.push({name:'🏆 熬夜冠军',type:'night'});
+  if(dims[0] >= 8) buffs.push({name:'🐕 导师跟屁虫',type:'boss'});
+  if(dims[3] >= 8) buffs.push({name:'🐟 摸鱼王者',type:'slack'});
+  if(dims[5] >= 9) buffs.push({name:'😰 毕业焦虑症患者',type:'worry'});
+  if(dims[2] <= 4) buffs.push({name:'🐢 延期预备役',type:'delay'});
+  return buffs;
+}
+
+function matchPersonality(dims,buffs){
+  if(buffs.length > 0){
+    const buffMap = {'night':14,'boss':13,'slack':9,'worry':11,'delay':12};
+    for(const b of buffs){
+      if(buffMap[b.type] !== undefined) return personalities[buffMap[b.type]];
+    }
+  }
+  let hitCount = 0;
+  dims.forEach((d,i) => {
+    if([0,1,3,4,6,7].includes(i) && d >= 7) hitCount++;
+  });
+  if(hitCount >= 8) return personalities[0];
+  if(hitCount >= 6) return personalities[1];
+  if(hitCount >= 5) return personalities[2];
+  if(hitCount >= 4) return personalities[4];
+  if(hitCount >= 3) return personalities[5];
+  if(hitCount >= 2) return personalities[6];
+  return personalities[7];
+}
+
+function showResult(){
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('result').classList.add('active');
+  
+  const dims = calcScores();
+  const buffs = getBuff(dims);
+  const pers = matchPersonality(dims,buffs);
+  
+  let hitCount = 0;
+  dims.forEach((d,i) => {
+    if([0,1,3,4,6,7].includes(i) && d >= 7) hitCount++;
+  });
+  
+  const rarityMap = {legendary:'传说',epic:'史诗',rare:'稀有',common:'普通'};
+  const rarityClassMap = {legendary:'rarity-legend',epic:'rarity-epic',rare:'rarity-rare',common:'rarity-common'};
+  
+  // 在结果页展示对应人格的图片
+  const imgPath = `image/${pers.en}.png`;
+  
+  document.getElementById('personalityCard').innerHTML = `
+    <div class="p-left-panel">
+      <div class="p-result-image"><img src="${imgPath}" alt="${pers.name}"></div>
+    </div>
+    <div class="p-right-panel">
+      <h2 style="font-size:1.8rem;color:var(--primary);font-weight:800;margin-bottom:15px">${pers.en}（${pers.name}）</h2>
+      <div style="line-height:1.8;color:#555;font-size:1rem">${pers.comment}</div>
+    </div>
+  `;
+  
+  const dimGrid = document.getElementById('dimGrid');
+  dimGrid.innerHTML = '';
+  dimNames.forEach((name,i) => {
+    const val = dims[i];
+    const pct = Math.min((val / 11) * 100, 100);
+    dimGrid.innerHTML += `<div class="dim-item"><div class="dim-name">${name}</div><div class="dim-value">${val}分</div><div class="dim-bar"><div class="dim-bar-fill" style="width:${pct}%"></div></div></div>`;
+  });
+  
+  const tagsWall = document.getElementById('tagsWall');
+  tagsWall.innerHTML = '';
+  buffs.forEach(b => {
+    tagsWall.innerHTML += `<span class="tag-item tag-buff">${b.name}</span>`;
+  });
+  
+  const selectedNeilian = [];
+  const selectedFoxi = [];
+  const selectedMolan = [];
+  dims.forEach((d,i) => {
+    if([0,1,3,4,6,7].includes(i)){
+      if(d >= 7) selectedNeilian.push(neilianTags[i]);
+      else if(d >= 5) selectedFoxi.push(foxiTags[i]||foxiTags[0]);
+      else selectedMolan.push(molanTags[i]||molanTags[0]);
+    } else {
+      if(d <= 4) selectedMolan.push(molanTags[i%molanTags.length]);
+      else if(d <= 6) selectedFoxi.push(foxiTags[i%foxiTags.length]);
+      else selectedNeilian.push(neilianTags[i%neilianTags.length]);
+    }
+  });
+  
+  selectedNeilian.forEach(t => tagsWall.innerHTML += `<span class="tag-item tag-neilian">${t}</span>`);
+  selectedFoxi.forEach(t => tagsWall.innerHTML += `<span class="tag-item tag-foxi">${t}</span>`);
+  selectedMolan.forEach(t => tagsWall.innerHTML += `<span class="tag-item tag-molan">${t}</span>`);
+}
+
+function restartQuiz(){
+  currentQ = 0;
+  answers = new Array(31).fill(null);
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('home').classList.add('active');
+}
+</script>
+</body>
+</html>
